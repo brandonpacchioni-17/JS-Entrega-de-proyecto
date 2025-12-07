@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Minesweeper - Entrega</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Minesweeper</h1>
+    </header>
+
+    <section class="config">
+      <div class="row">
+        <label for="select-size">Tamaño:</label>
+        <select id="select-size">
+          <option value="8">8 x 8</option>
+          <option value="12" selected>12 x 12</option>
+          <option value="16">16 x 16</option>
+        </select>
+
+        <label for="input-minas">Minas:</label>
+        <input id="input-minas" type="number" min="1" value="10" />
+
+        <button id="btn-start">Iniciar Juego</button>
+        <button id="btn-restart">Reiniciar</button>
+        <button id="flag-mode">🚩 Modo Bandera: OFF</button>
+      </div>
+
+      <div class="row extras">
+        <label>Nivel:</label>
+        <button class="nivel" data-mines="10" data-size="8">Fácil</button>
+        <button class="nivel" data-mines="40" data-size="12">Medio</button>
+        <button class="nivel" data-mines="99" data-size="16">Difícil</button>
+
+        <div id="contador-minas" class="info">Minas: 0</div>
+        <div id="tiempo" class="info">Tiempo: 0s</div>
+        <div id="best-time" class="info">Mejor tiempo: --</div>
+      </div>
+      <div id="ranking" class="info ranking-box">
+        <strong>🏆 Ranking:</strong>
+        <ul id="ranking-list"></ul>
+      </div>
+    </section>
+
+    <main>
+      <div id="tablero" aria-label="Tablero de Minesweeper"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

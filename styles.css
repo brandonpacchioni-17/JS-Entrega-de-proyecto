@@ -1,0 +1,415 @@
+/* Estilo oscuro, moderno y limpio */
+:root {
+  --bg: #0f1720;
+  --panel: #11151a;
+  --accent: #00ffcc;
+  --card: #14191d;
+  --cell: #2a2f33;
+  --cell-hover: #3a4044;
+  --opened: #ddd;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: #fff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px;
+}
+
+h1 {
+  color: var(--accent);
+  text-shadow: 0 0 6px rgba(0, 234, 255, 0.12);
+  margin: 0 0 14px 0;
+  font-size: 32px;
+}
+
+/* CONFIG */
+.config {
+  width: 100%;
+  max-width: 900px;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+  margin-bottom: 18px;
+}
+
+.config .row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+label {
+  font-size: 15px;
+}
+select,
+input[type="number"] {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #0d0f11;
+  color: #fff;
+  border: 1px solid #222;
+  min-width: 90px;
+}
+
+/* botones */
+button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover {
+  opacity: 0.9;
+}
+button#btn-restart {
+  background: #444;
+  color: #fff;
+  border: 1px solid #333;
+}
+
+.nivel {
+  background: #222;
+  color: #fff;
+  border: 1px solid #333;
+}
+
+.extras .info {
+  margin-left: 8px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* TABLERO */
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+#tablero {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* CELDAS */
+.celda {
+  width: 40px;
+  height: 40px;
+  background: var(--cell);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.06s ease;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.celda:hover {
+  background: var(--cell-hover);
+  transform: translateY(-2px);
+}
+
+/* abierta */
+.celda.abierta {
+  background: var(--opened);
+  color: #000;
+  cursor: default;
+  transform: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* bandera y mina */
+.celda.bandera {
+  background: #ff3b3b;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.3);
+}
+.celda.mina {
+  background: #000;
+  color: #ff3b3b;
+  font-size: 20px;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.15);
+}
+
+/* colores por numero */
+.celda[data-num="1"] {
+  color: #0b53ff;
+}
+.celda[data-num="2"] {
+  color: #1fbd22;
+}
+.celda[data-num="3"] {
+  color: #ff3b3b;
+}
+.celda[data-num="4"] {
+  color: #7a1aff;
+}
+.celda[data-num="5"] {
+  color: #ff8800;
+}
+.celda[data-num="6"] {
+  color: #00eaff;
+}
+.celda[data-num="7"] {
+  color: #ff00c8;
+}
+.celda[data-num="8"] {
+  color: #888;
+}
+
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::
+   RESPONSIVE – Adaptado para celulares y tablets
+   :::::::::::::::::::::::::::::::::::::::::::::::::::: */
+
+/* Tablets / pantallas medianas */
+@media (max-width: 900px) {
+  #tablero {
+    gap: 4px;
+    padding: 10px;
+  }
+
+  .celda {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .config {
+    padding: 10px;
+  }
+}
+
+/* Celulares grandes */
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .config {
+    padding: 10px;
+  }
+
+  .config .row {
+    gap: 8px;
+  }
+
+  button,
+  select,
+  input[type="number"] {
+    padding: 6px 10px;
+    font-size: 14px;
+    min-width: 70px;
+  }
+
+  .celda {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  #tablero {
+    gap: 3px;
+    padding: 10px;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 420px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .config {
+    padding: 8px;
+  }
+
+  button,
+  select,
+  input[type="number"] {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  .celda {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  #tablero {
+    gap: 2px;
+    padding: 8px;
+  }
+}
+
+/* Minimiza el tablero si aún no entra */
+@media (max-width: 340px) {
+  .celda {
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+  }
+}
+/* :::::::::::::::::::::::::::::::::::::::::::::::::::: */
+/*  ESCALA INTELIGENTE DEL TABLERO (no reduce el texto) */
+/* :::::::::::::::::::::::::::::::::::::::::::::::::::: */
+
+#tablero {
+  transform-origin: top center;
+}
+.tablero {
+  max-width: 100vw; /* Nunca más ancho que la pantalla */
+  overflow: hidden; /* Evita desbordes hacia los lados */
+  margin: 0 auto; /* Centrado siempre */
+}
+
+.tablero {
+  display: grid;
+  width: 100%;
+}
+
+.tablero .celda {
+  aspect-ratio: 1 / 1; /* Siempre cuadradas */
+  width: 100%;
+}
+
+/* El tablero nunca reduce las celdas por debajo de 28px */
+.celda {
+  min-width: 28px;
+  min-height: 28px;
+}
+
+/* Auto-zoom cuando la pantalla es pequeña */
+@media (max-width: 600px) {
+  #tablero {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  #tablero {
+    transform: scale(0.75);
+  }
+}
+
+@media (max-width: 380px) {
+  #tablero {
+    transform: scale(0.65);
+  }
+}
+
+@media (max-width: 330px) {
+  #tablero {
+    transform: scale(0.55);
+  }
+}
+/* --- RESPONSIVE --- */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .tablero {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto; /* CENTRA */
+  }
+}
+
+/* Celulares grandes */
+@media (max-width: 600px) {
+  .tablero {
+    width: 95%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 15px; /* Respira más en pantallas pequeñas */
+    border-radius: 15px; /* Más suave */
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 420px) {
+  .tablero {
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 10px;
+  }
+}
+.controls {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#flagToggle {
+  background: #007a78;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#flagToggle.active {
+  background: #ff3b3b;
+}
+#flag-mode {
+  background: #444;
+  border: 2px solid #888;
+  padding: 6px 14px;
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+#flag-mode.activo {
+  background: #c82121;
+  border-color: #ff4444;
+}
+
+/*  RANKING   */
+
+.ranking-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-left: 10px;
+  max-width: 200px;
+}
+
+#ranking-list {
+  margin-top: 5px;
+  list-style: none;
+  padding-left: 0;
+}
+
+#ranking-list li {
+  padding: 2px 0;
+}
